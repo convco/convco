@@ -9,7 +9,7 @@ use convco::{
     commit_type_eq, open_repo, strip::Strip, Commit, CommitParser, CommitTrait, Config,
     ConvcoError, Repo, RevWalkOptions,
 };
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use regex::RegexSet;
 
 use crate::{cli::CheckCommand, cmd::Command};
@@ -155,8 +155,8 @@ impl Command for CheckCommand {
                     self.short_id()
                 }
 
-                fn commit_time(&self) -> Result<jiff::Zoned, ConvcoError> {
-                    Ok(Zoned::now())
+                fn commit_time(&self) -> Result<jiff::ZonedDateTime, ConvcoError> {
+                    Ok(ZonedDateTime::now())
                 }
             }
             let mut stdin = stdin().lock();

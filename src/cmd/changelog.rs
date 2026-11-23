@@ -157,7 +157,7 @@ impl<'a, R: Repo<'a>> ChangeLogTransformer<'a, R> {
             _ => None,
         };
         let version_date = match unreleased_tag {
-            Some(_) => jiff::Zoned::now().date(),
+            Some(_) => jiff::ZonedDateTime::now().date(),
             None => self
                 .repo
                 .revision_time(&to_rev.tag, to_rev.commit.as_ref().unwrap())?
