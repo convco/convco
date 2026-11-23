@@ -33,7 +33,7 @@ pub trait CommitTrait: Debug + Clone {
     fn id(&self) -> String;
     fn oid(&self) -> Self::ObjectId;
     fn commit_message(&self) -> Result<Cow<'_, str>, ConvcoError>;
-    fn commit_time(&self) -> Result<jiff::Zoned, ConvcoError>;
+    fn commit_time(&self) -> Result<jiff::ZonedDateTime, ConvcoError>;
 }
 
 pub type RevWalkIter<'repo, C> =
@@ -82,7 +82,7 @@ pub trait Repo<'repo>: Sized {
         &'repo self,
         spec: &str,
         commit: &Self::CommitTrait,
-    ) -> Result<jiff::Zoned, ConvcoError>;
+    ) -> Result<jiff::ZonedDateTime, ConvcoError>;
 
     fn url(&self, remote: &str) -> Result<Option<String>, ConvcoError>;
 }

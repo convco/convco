@@ -22,7 +22,7 @@ fn assert_version(
 }
 
 fn utc_year_month() -> (i16, i8) {
-    let date = Timestamp::now().to_zoned(TimeZone::UTC).date();
+    let date = Timestamp::now().to_zoned_datetime(TimeZone::UTC).date();
     (date.year(), date.month())
 }
 
@@ -500,7 +500,7 @@ fn calver_current_version_is_read_from_matching_tags() -> Result<(), Box<dyn std
 
 #[test]
 fn calver_prerelease_is_generated_and_reused_at_head() -> Result<(), Box<dyn std::error::Error>> {
-    let date = Timestamp::now().to_zoned(TimeZone::UTC).date();
+    let date = Timestamp::now().to_zoned_datetime(TimeZone::UTC).date();
     let expected = format!("{}.{:02}.{:02}.rc1", date.year(), date.month(), date.day());
     let tag = format!("v{expected}");
     let temp = setup_repo_with_commits(&["feat: base"])?;
@@ -561,7 +561,7 @@ fn calver_prerelease_advances_after_followup_commit() -> Result<(), Box<dyn std:
 #[test]
 fn calver_prerelease_requires_modifier_and_unreleased_base(
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let date = Timestamp::now().to_zoned(TimeZone::UTC).date();
+    let date = Timestamp::now().to_zoned_datetime(TimeZone::UTC).date();
     let stable = format!("v{}.{:02}.{:02}", date.year(), date.month(), date.day());
     let temp = setup_repo_with_commits(&["feat: base"])?;
     let repo = temp.path();
@@ -787,7 +787,7 @@ fn calver_label_still_reports_conventional_commit_bump() -> Result<(), Box<dyn s
 
 #[test]
 fn calver_calendar_only_duplicate_fails() -> Result<(), Box<dyn std::error::Error>> {
-    let date = Timestamp::now().to_zoned(TimeZone::UTC).date();
+    let date = Timestamp::now().to_zoned_datetime(TimeZone::UTC).date();
     let current = format!("v{}.{:02}.{:02}", date.year(), date.month(), date.day());
     let temp = setup_repo_with_commits(&["feat: base"])?;
     let repo = temp.path();

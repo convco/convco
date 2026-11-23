@@ -34,14 +34,14 @@ impl CommitTrait for git2::Commit<'_> {
         self.id()
     }
 
-    fn commit_time(&self) -> Result<jiff::Zoned, ConvcoError> {
+    fn commit_time(&self) -> Result<jiff::ZonedDateTime, ConvcoError> {
         let time = self.time();
         let unix_time = time.seconds();
         let offset = time.offset_minutes();
         let timestamp = Timestamp::from_second(unix_time)?;
         let tz = TimeZone::fixed(Offset::from_seconds(offset * 60)?);
 
-        Ok(timestamp.to_zoned(tz))
+        Ok(timestamp.to_zoned_datetime(tz))
     }
 }
 
@@ -170,7 +170,7 @@ impl<'repo> Repo<'repo> for git2::Repository {
         &'repo self,
         spec: &str,
         commit: &Self::CommitTrait,
-    ) -> Result<jiff::Zoned, ConvcoError> {
+    ) -> Result<jiff::ZonedDateTime, ConvcoError> {
         let object = self.revparse_single(spec)?;
         if let Some(time) = object.as_tag().and_then(|tag| tag.tagger()).map(|tagger| {
             let time = tagger.when();
@@ -183,11 +183,14 @@ impl<'repo> Repo<'repo> for git2::Repository {
     }
 }
 
-fn zoned_from_git_time(seconds: i64, offset_seconds: i32) -> Result<jiff::Zoned, ConvcoError> {
+fn zoned_from_git_time(
+    seconds: i64,
+    offset_seconds: i32,
+) -> Result<jiff::ZonedDateTime, ConvcoError> {
     let timestamp = Timestamp::from_second(seconds)?;
     let tz = TimeZone::fixed(Offset::from_seconds(offset_seconds)?);
 
-    Ok(timestamp.to_zoned(tz))
+    Ok(timestamp.to_zoned_datetime(tz))
 }
 
 trait Git2Ext {
