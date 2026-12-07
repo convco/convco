@@ -2473,9 +2473,9 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "yaml-rt"
-version = "0.3.3"
+version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9860179b71d46ad0a748837d85389cc76b928219d8f7ec797ba76a0c5164ebe6"
+checksum = "b872c7a16b46994cf0ab4cd0d4a08d721f90908ebc34d105daf9a06c04ed9fd2"
 dependencies = [
  "yaml-rt-core",
  "yaml-rt-serde",
@@ -2483,15 +2483,15 @@ dependencies = [
 
 [[package]]
 name = "yaml-rt-core"
-version = "0.3.3"
+version = "0.3.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d8799292abae6f3464beb9e2c2b8ba7be371f6c026ce4b36e3b2f0ecb584bc47"
+checksum = "a19ce48dcf4166a27507e708cd1705603bf9eb7c77b815a9893f49312fc4d363"
 
 [[package]]
 name = "yaml-rt-serde"
-version = "0.3.3"
+version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "06517edca01f005474a6db20df0f38c82729a8d1eaa4a727646e0289820ebc0b"
+checksum = "e83b201853922ddacf412cc01f14c3c73120eb720547bad565f29913fe832883"
 dependencies = [
  "serde",
  "yaml-rt-core",
